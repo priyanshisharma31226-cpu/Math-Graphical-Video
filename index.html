@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Graphical Video</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101b36;
+  color: white;
+  text-align: center;
+}
+header {
+  padding: 15px;
+  background: #263f78;
+}
+h2 { color: #ffdc65; }
+#scene {
+  background: #e9f6ff;
+  margin: 15px auto;
+  width: 94%;
+  max-width: 650px;
+  border-radius: 15px;
+  overflow: hidden;
+}
+svg { width: 100%; height: auto; display: block; }
+#explanation {
+  padding: 15px;
+  font-size: 20px;
+  min-height: 65px;
+}
+button {
+  background: #ffcc35;
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 22px;
+  margin: 7px;
+  font-size: 17px;
+  font-weight: bold;
+}
+#step { color: #83eaff; font-size: 17px; }
+</style>
+</head>
+<body>
+
+<header>
+<h2>📐 Math Graphical Video</h2>
+<p>Trigonometry: Heights and Distances</p>
+</header>
+
+<h3>Find the height of the tower</h3>
+<p>Distance = 20 metres | Angle = 60°</p>
+
+<div id="scene">
+<svg viewBox="0 0 600 360">
+<rect width="600" height="360" fill="#e9f6ff"/>
+<circle cx="500" cy="65" r="35" fill="#ffd65a"/>
+<path d="M40 285 H560" stroke="#39934c" stroke-width="5"/>
+<rect x="100" y="90" width="35" height="195" fill="#e58c36"/>
+<path d="M90 90 H145 L117 55 Z" fill="#c94b35"/>
+<path d="M117 90 L117 285 L420 285 Z"
+fill="none" stroke="#2459c7" stroke-width="4"/>
+<path d="M117 285 L420 285" stroke="#2459c7" stroke-width="4"/>
+<path d="M117 285 L420 90" stroke="#e44d4d" stroke-width="4"/>
+<circle cx="420" cy="270" r="10" fill="#202b45"/>
+<path d="M420 280 V250 M420 255 L405 270 M420 255 L435 270"
+stroke="#202b45" stroke-width="5"/>
+<text x="65" y="180" font-size="18" fill="#222">Tower</text>
+<text x="220" y="315" font-size="20" fill="#222">20 metres</text>
+<text x="155" y="275" font-size="18" fill="#222">60°</text>
+<text x="80" y="180" font-size="17" fill="#222">h</text>
+<text x="340" y="160" font-size="18" fill="#c22">Line of sight</text>
+</svg>
+</div>
+
+<div id="step">Step 1: Observe the diagram.</div>
+<div id="explanation">एक टावर जमीन पर सीधा खड़ा है।</div>
+
+<button onclick="previous()">⬅ Previous</button>
+<button onclick="next()">Next ➡</button>
+<button onclick="speak()">🔊 आवाज सुनें</button>
+
+<script>
+const steps = [
+["Observe the diagram.","एक टावर जमीन पर सीधा खड़ा है।"],
+["Identify the values.","व्यक्ति टावर से 20 मीटर दूर है और उन्नयन कोण 60 डिग्री है।"],
+["Use the formula.","टैन थीटा बराबर लंब बटे आधार।"],
+["Put the values.","टैन 60 डिग्री बराबर h बटे 20।"],
+["Calculate.","रूट 3 बराबर h बटे 20।"],
+["Final Answer.","टावर की ऊँचाई 34.64 मीटर है।"]
+];
+
+let current = 0;
+
+function show() {
+ document.getElementById("step").innerText =
+ "Step " + (current+1) + ": " + steps[current][0];
+ document.getElementById("explanation").innerText =
+ steps[current][1];
+}
+
+function next() {
+ if(current < steps.length-1) current++;
+ show();
+}
+
+function previous() {
+ if(current > 0) current--;
+ show();
+}
+
+function speak() {
+ let msg = new SpeechSynthesisUtterance(steps[current][1]);
+ msg.lang = "hi-IN";
+ msg.rate = 0.85;
+ speechSynthesis.cancel();
+ speechSynthesis.speak(msg);
+}
+</script>
+
+</body>
+</html>
