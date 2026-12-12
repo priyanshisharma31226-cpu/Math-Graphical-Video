@@ -3,123 +3,170 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Math Graphical Video</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Animation Studio</title>
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #101b36;
-  color: white;
-  text-align: center;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10152c;color:white;
+ font-family:Arial;text-align:center;padding:12px
 }
-header {
-  padding: 15px;
-  background: #263f78;
+h2{color:#ffd54a}
+.video{
+ width:min(100%,390px);
+ aspect-ratio:9/16;
+ margin:15px auto;
+ background:linear-gradient(#71d1ff,#e8f6ff 65%,#65b96b 65%);
+ border-radius:18px;overflow:hidden;
+ position:relative;color:#17233e;
+ display:flex;flex-direction:column;
 }
-h2 { color: #ffdc65; }
-#scene {
-  background: #e9f6ff;
-  margin: 15px auto;
-  width: 94%;
-  max-width: 650px;
-  border-radius: 15px;
-  overflow: hidden;
+.heading{padding:16px 8px;font-size:21px;font-weight:bold}
+.scene{width:100%;height:48%;flex-shrink:0}
+svg{width:100%;height:100%}
+#tower{transform-origin:100px 260px}
+#ray{stroke-dasharray:400;stroke-dashoffset:400}
+.info{
+ margin:auto 10px 15px;background:#ffffffeb;
+ border-radius:12px;padding:12px;
+ min-height:105px;
 }
-svg { width: 100%; height: auto; display: block; }
-#explanation {
-  padding: 15px;
-  font-size: 20px;
-  min-height: 65px;
+#formula{font-size:23px;font-weight:bold;color:#153e91}
+#caption{font-size:16px;margin-top:10px}
+.controls button{
+ background:#ffcf45;border:0;border-radius:9px;
+ padding:12px;margin:5px;font-weight:bold;font-size:15px
 }
-button {
-  background: #ffcc35;
-  border: 0;
-  border-radius: 10px;
-  padding: 13px 22px;
-  margin: 7px;
-  font-size: 17px;
-  font-weight: bold;
-}
-#step { color: #83eaff; font-size: 17px; }
+#status{color:#9ee9ff;margin:8px}
 </style>
 </head>
 <body>
 
-<header>
-<h2>📐 Math Graphical Video</h2>
-<p>Trigonometry: Heights and Distances</p>
-</header>
+<h2>📐 Math Animation Studio</h2>
+<p>Heights and Distances | Hindi Video</p>
 
-<h3>Find the height of the tower</h3>
-<p>Distance = 20 metres | Angle = 60°</p>
+<div class="video" id="video">
+ <div class="heading">TRIGONOMETRY</div>
 
-<div id="scene">
-<svg viewBox="0 0 600 360">
-<rect width="600" height="360" fill="#e9f6ff"/>
-<circle cx="500" cy="65" r="35" fill="#ffd65a"/>
-<path d="M40 285 H560" stroke="#39934c" stroke-width="5"/>
-<rect x="100" y="90" width="35" height="195" fill="#e58c36"/>
-<path d="M90 90 H145 L117 55 Z" fill="#c94b35"/>
-<path d="M117 90 L117 285 L420 285 Z"
-fill="none" stroke="#2459c7" stroke-width="4"/>
-<path d="M117 285 L420 285" stroke="#2459c7" stroke-width="4"/>
-<path d="M117 285 L420 90" stroke="#e44d4d" stroke-width="4"/>
-<circle cx="420" cy="270" r="10" fill="#202b45"/>
-<path d="M420 280 V250 M420 255 L405 270 M420 255 L435 270"
-stroke="#202b45" stroke-width="5"/>
-<text x="65" y="180" font-size="18" fill="#222">Tower</text>
-<text x="220" y="315" font-size="20" fill="#222">20 metres</text>
-<text x="155" y="275" font-size="18" fill="#222">60°</text>
-<text x="80" y="180" font-size="17" fill="#222">h</text>
-<text x="340" y="160" font-size="18" fill="#c22">Line of sight</text>
-</svg>
+ <div class="scene">
+ <svg viewBox="0 0 360 330">
+  <circle cx="290" cy="45" r="23" fill="#ffd34f"/>
+  <path d="M0 260H360" stroke="#268b45" stroke-width="5"/>
+
+  <g id="tower">
+   <rect x="75" y="55" width="26" height="205"
+   fill="#d97932" stroke="#713b20" stroke-width="2"/>
+   <path d="M68 55H108L88 30Z" fill="#b64d38"/>
+  </g>
+
+  <path id="ray" d="M88 55L300 260"
+   stroke="#ef4444" stroke-width="4" fill="none"/>
+
+  <circle cx="300" cy="238" r="8" fill="#24344e"/>
+  <path d="M300 246V260 M300 249L290 255 M300 249L310 255"
+  stroke="#24344e" stroke-width="4"/>
+
+  <path d="M88 260H300" stroke="#244eac" stroke-width="3"/>
+  <path d="M88 260L125 260 A37 37 0 0 0 114 234"
+  fill="none" stroke="#244eac" stroke-width="3"/>
+
+  <text x="35" y="160" fill="#17233e" font-size="17">Tower</text>
+  <text x="165" y="285" fill="#17233e" font-size="17">20 m</text>
+  <text x="120" y="245" fill="#17233e" font-size="16">60°</text>
+  <text x="110" y="155" fill="#17233e" font-size="19">h</text>
+ </svg>
+ </div>
+
+ <div class="info">
+  <div id="formula">Tower Height?</div>
+  <div id="caption">आइए सवाल हल करते हैं।</div>
+ </div>
 </div>
 
-<div id="step">Step 1: Observe the diagram.</div>
-<div id="explanation">एक टावर जमीन पर सीधा खड़ा है।</div>
-
-<button onclick="previous()">⬅ Previous</button>
-<button onclick="next()">Next ➡</button>
-<button onclick="speak()">🔊 आवाज सुनें</button>
+<div class="controls">
+ <button onclick="previous()">⬅ Back</button>
+ <button onclick="next()">Next ➡</button>
+ <button onclick="start()">▶ Auto Play</button>
+ <button onclick="record()">🔴 Record Video</button>
+ <button onclick="voice()">🔊 Voice</button>
+</div>
+<div id="status">Ready to learn!</div>
 
 <script>
-const steps = [
-["Observe the diagram.","एक टावर जमीन पर सीधा खड़ा है।"],
-["Identify the values.","व्यक्ति टावर से 20 मीटर दूर है और उन्नयन कोण 60 डिग्री है।"],
-["Use the formula.","टैन थीटा बराबर लंब बटे आधार।"],
-["Put the values.","टैन 60 डिग्री बराबर h बटे 20।"],
-["Calculate.","रूट 3 बराबर h बटे 20।"],
-["Final Answer.","टावर की ऊँचाई 34.64 मीटर है।"]
+const data=[
+ ["Question","एक टावर से 20 मीटर दूर एक व्यक्ति खड़ा है।"],
+ ["Angle","टावर के शीर्ष का उन्नयन कोण 60 डिग्री है।"],
+ ["Formula","tan θ = Perpendicular / Base"],
+ ["Substitution","tan 60° = h / 20"],
+ ["Calculation","√3 = h / 20"],
+ ["Answer","h = 20√3 = 34.64 m"]
 ];
 
-let current = 0;
+let index=0,timer=null,stream=null,recorder=null,chunks=[];
 
-function show() {
- document.getElementById("step").innerText =
- "Step " + (current+1) + ": " + steps[current][0];
- document.getElementById("explanation").innerText =
- steps[current][1];
+function show(){
+ document.getElementById("formula").innerText=data[index][0];
+ document.getElementById("caption").innerText=data[index][1];
+ document.getElementById("status").innerText=
+ "Scene "+(index+1)+" / "+data.length;
 }
 
-function next() {
- if(current < steps.length-1) current++;
- show();
-}
-
-function previous() {
- if(current > 0) current--;
- show();
-}
-
-function speak() {
- let msg = new SpeechSynthesisUtterance(steps[current][1]);
- msg.lang = "hi-IN";
- msg.rate = 0.85;
+function speakText(){
+ let msg=new SpeechSynthesisUtterance(data[index][1]);
+ msg.lang="hi-IN";msg.rate=.85;
  speechSynthesis.cancel();
  speechSynthesis.speak(msg);
 }
-</script>
 
+function voice(){speakText()}
+
+function next(){
+ if(index<data.length-1){index++;show();speakText()}
+ else stopAuto();
+}
+function previous(){
+ if(index>0){index--;show();speakText()}
+}
+function start(){
+ stopAuto();index=0;show();speakText();
+ timer=setInterval(()=>{
+  if(index<data.length-1){index++;show();speakText()}
+  else stopAuto();
+ },5000);
+}
+function stopAuto(){
+ if(timer){clearInterval(timer);timer=null}
+}
+
+async function record(){
+ const el=document.getElementById("video");
+ if(!window.MediaRecorder || !el.captureStream){
+  alert("इस browser में direct recording उपलब्ध नहीं है।");
+  return;
+ }
+ if(recorder && recorder.state==="recording"){
+  recorder.stop();return;
+ }
+ const canvas=document.createElement("canvas");
+ canvas.width=720;canvas.height=1280;
+ const ctx=canvas.getContext("2d");
+ const videoStream=canvas.captureStream(25);
+ recorder=new MediaRecorder(videoStream);
+ chunks=[];
+ recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ recorder.onstop=()=>{
+  const blob=new Blob(chunks,{type:recorder.mimeType});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download="Math-Trigonometry.webm";
+  a.click();
+  document.getElementById("status").innerText="Video saved!";
+ };
+ recorder.start();
+ document.getElementById("status").innerText=
+ "Recording started. Press Record Video again to stop.";
+}
+show();
+</script>
 </body>
 </html>
